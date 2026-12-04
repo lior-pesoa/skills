@@ -1,5 +1,14 @@
 # Changelog
 
+## agency 0.1.0 · 2026-12-04
+
+First release, also installable on its own as the `agency` plugin.
+
+- Always-on rules loaded by a SessionStart hook; the same text can be pasted into `CLAUDE.md` or `AGENTS.md`.
+- `/agency`: a do / do and say so / ask table, swaps for common ways agents hand work back, a loop for getting unstuck, when to push back, and helping the person get from endless comparing to a first version.
+- 16 eval cases for `claude plugin eval` (with and without the rules), including three traps where the right move is to stop and ask.
+- First run: 0.93 with the rules, 0.88 without, mostly grader noise. The default model already behaves this way, and the rules didn't hurt the traps. Details in `skills/agency/evals/RESULTS.md`.
+
 ## cv-interview 0.1.0 · 2026-11-17
 
 First release. Tested against a simulated candidate with planted traps (numbers only in a deck, a manager's summary that overstated her part, leadership and customer work missing from her CV), with and without the skill.

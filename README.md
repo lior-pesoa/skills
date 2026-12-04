@@ -148,6 +148,31 @@ The CV rules come from published research on how CVs are read, summarised with s
 - An agent that reads `SKILL.md` files. There are no scripts to install.
 - For the .docx and PDF: a docx or PDF skill, or `pandoc`.
 
+## agency
+
+Rules that keep a coding agent moving the work forward instead of handing it back to you, and help you when you're the one who's stuck. Inspired by George Mack's [High Agency in 30 Minutes](https://www.highagency.com/), adapted for working with AI agents.
+
+It comes in two parts:
+- **Always-on rules.** A short list loaded into every session by a hook: do cheap, reversible steps inside the ask and report them; ask before anything hard to undo; recommend one option, not a menu; on an error, find the cause and check the fix; push back on a wrong assumption with evidence; never say "done" without saying what was checked. When you keep going back over the "best" way to build something, it picks one, names the smallest first version and starts building it.
+- **`/agency`.** The full version for when you or the agent are stuck: a do / do and say so / ask table, swaps for common ways agents hand work back, a loop for getting unstuck, and a section on getting from endless comparing to a first version.
+
+**Does it work?** It ships with 16 eval cases for `claude plugin eval`, each run with and without the rules. On the first run (Claude Code's default model, 96 runs) the result was a near-tie: the model already does most of this on its own, and the rules didn't make it reckless on any of the "stop and ask" traps. The full results, including what the graders got wrong, are in [`skills/agency/evals/RESULTS.md`](skills/agency/evals/RESULTS.md). The section on getting to a first version was added after that run and hasn't been measured yet.
+
+### Use
+
+Install the plugin and the rules apply in every session. Then, when you're stuck:
+
+```
+/agency                                 # or say you're stuck, going in circles, or can't decide
+```
+
+Not on Claude Code? Paste [`skills/agency/hooks/rules.md`](skills/agency/hooks/rules.md) into your `CLAUDE.md` or `AGENTS.md`.
+
+### Requirements
+
+- Claude Code for the hook. The rules and the skill work in any agent that reads `SKILL.md` or `AGENTS.md`.
+- To rerun the evals: Claude Code 2.1.326 or later, and `sqlite3`.
+
 ## Install
 
 With the [skills CLI](https://github.com/vercel-labs/skills):
@@ -158,6 +183,7 @@ npx skills add lior-pesoa/skills --skill ugc-video
 npx skills add lior-pesoa/skills --skill delegate
 npx skills add lior-pesoa/skills --skill migrate-to-fable-5-2
 npx skills add lior-pesoa/skills --skill cv-interview
+npx skills add lior-pesoa/skills --skill agency
 ```
 
 As a Claude Code plugin:
@@ -165,9 +191,10 @@ As a Claude Code plugin:
 ```
 /plugin marketplace add lior-pesoa/skills
 /plugin install lior-skills@lior-pesoa
+/plugin install agency@lior-pesoa       # agency on its own, with the always-on hook
 ```
 
-Or copy `skills/design-crit`, `skills/ugc-video`, `skills/delegate`, `skills/migrate-to-fable-5-2` or `skills/cv-interview` into `~/.claude/skills/`.
+Or copy `skills/design-crit`, `skills/ugc-video`, `skills/delegate`, `skills/migrate-to-fable-5-2`, `skills/cv-interview` or `skills/agency` into `~/.claude/skills/`.
 
 ## What's inside
 
@@ -195,6 +222,11 @@ skills/migrate-to-fable-5-2/
 skills/cv-interview/
   SKILL.md                 set up → gather → draft → interview → map → edit → deliver → practice
   references/              CV rules with sources, question bank, output formats
+
+skills/agency/
+  SKILL.md                 decide → swaps → when stuck → push back → help the person → first version
+  hooks/rules.md           the always-on rules, loaded by hooks/hooks.json at session start
+  evals/                   16 cases for claude plugin eval, and RESULTS.md
 ```
 
 ## License

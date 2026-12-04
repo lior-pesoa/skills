@@ -1,12 +1,21 @@
 {
   "name": "lior-pesoa",
-  "owner": { "name": "Lior Pesoa", "url": "https://www.liorpesoa.com" },
+  "owner": {
+    "name": "Lior Pesoa",
+    "url": "https://www.liorpesoa.com"
+  },
   "plugins": [
     {
       "name": "lior-skills",
       "source": "./",
-      "description": "Agent skills by Lior Pesoa: design-crit (a design critique of rendered web and iOS screens with an annotated crit page), ugc-video (UGC video ads with an AI avatar over real screen recordings), delegate (plan and review while cheaper subagents write the code), migrate-to-fable-5-2 (move prompts and agent setups to Claude Fable 5.2, following Anthropic's prompting guide) and cv-interview (interview someone about their career and write a CV that holds only what they told you).",
+      "description": "Agent skills by Lior Pesoa: design-crit (a design critique of rendered web and iOS screens with an annotated crit page), ugc-video (UGC video ads with an AI avatar over real screen recordings), delegate (plan and review while cheaper subagents write the code), migrate-to-fable-5-2 (move prompts and agent setups to Claude Fable 5.2, following Anthropic's prompting guide) cv-interview (interview someone about their career and write a CV that holds only what they told you) and agency (move the work forward instead of handing it back).",
       "version": "0.4.0"
+    },
+    {
+      "name": "agency",
+      "source": "./skills/agency",
+      "description": "Move the work forward instead of handing it back: always-on rules loaded at session start, plus /agency for when you or the agent are stuck. Ships with a with/without eval suite.",
+      "version": "0.1.0"
     }
   ]
 }
