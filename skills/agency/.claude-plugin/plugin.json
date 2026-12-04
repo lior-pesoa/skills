@@ -1,7 +1,7 @@
 {
   "name": "agency",
-  "version": "0.1.0",
-  "description": "Move the work forward instead of handing it back: a session-start hook with short always-on rules, plus /agency for when you or the agent are stuck.",
+  "version": "0.2.0",
+  "description": "A high-agency guardrail: notices your low-agency moments, names the trap, teaches the way out, and keeps the agent from handing work back. /agency review for a debrief.",
   "author": { "name": "Lior Pesoa", "url": "https://www.liorpesoa.com" },
   "homepage": "https://www.liorpesoa.com/library",
   "repository": "https://github.com/lior-pesoa/skills",

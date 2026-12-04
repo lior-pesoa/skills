@@ -150,13 +150,20 @@ The CV rules come from published research on how CVs are read, summarised with s
 
 ## agency
 
-Rules that keep a coding agent moving the work forward instead of handing it back to you, and help you when you're the one who's stuck. Inspired by George Mack's [High Agency in 30 Minutes](https://www.highagency.com/), adapted for working with AI agents.
+A high-agency guardrail for you, not just for your agent. It notices your low-agency moments as they happen, names the trap in one line, asks the question that gets you out, and helps you take the first step. Over time you start catching the traps yourself. Based on George Mack's [High Agency in 30 Minutes](https://www.highagency.com/).
 
-It comes in two parts:
-- **Always-on rules.** A short list loaded into every session by a hook: do cheap, reversible steps inside the ask and report them; ask before anything hard to undo; recommend one option, not a menu; on an error, find the cause and check the fix; push back on a wrong assumption with evidence; never say "done" without saying what was checked. When you keep going back over the "best" way to build something, it picks one, names the smallest first version and starts building it.
-- **`/agency`.** The full version for when you or the agent are stuck: a do / do and say so / ask table, swaps for common ways agents hand work back, a loop for getting unstuck, and a section on getting from endless comparing to a first version.
+The five traps it watches for:
+- **Vague:** a lot of thinking, no clear problem. *What exactly is the problem, in one sentence?*
+- **Overcomplicating:** a big plan before anything works. *What's the simple version?*
+- **Attachment:** "we can't, because..." with a reason nobody has checked. *What would I do with 10x the agency?*
+- **Rumination:** another round on the same cheap, reversible choice. *How can I act on this now?* It picks one with a confidence level, names the smallest first version and starts building it.
+- **Overwhelm:** not knowing where to start. *What's level 1?*
 
-**Does it work?** It ships with 16 eval cases for `claude plugin eval`, each run with and without the rules. On the first run (Claude Code's default model, 96 runs) the result was a near-tie: the model already does most of this on its own, and the rules didn't make it reckless on any of the "stop and ask" traps. The full results, including what the graders got wrong, are in [`skills/agency/evals/RESULTS.md`](skills/agency/evals/RESULTS.md). The section on getting to a first version was added after that run and hasn't been measured yet.
+It flags each topic at most once, drops it if you say "not now", and never comments on your personality. `/agency review` gives you a short debrief of a session: what moved, up to three low-agency moments with the faster move for each, and one thing to practice next time.
+
+It also keeps the agent from handing work back to you: it does cheap, reversible steps and reports them, asks before anything hard to undo, recommends one option instead of a menu, fixes errors instead of reporting them, and says what it checked.
+
+**Does it work?** It ships with 16 eval cases for `claude plugin eval`, each run with and without the rules. They test the agent side so far. On the first run (Claude Code's default model, 96 runs) the result was a near-tie: the model already does most of this on its own, and the rules didn't make it reckless on any of the "stop and ask" traps. Details, including what the graders got wrong, are in [`skills/agency/evals/RESULTS.md`](skills/agency/evals/RESULTS.md). The trap guardrail for the person hasn't been measured yet.
 
 ### Use
 
@@ -164,6 +171,7 @@ Install the plugin and the rules apply in every session. Then, when you're stuck
 
 ```
 /agency                                 # or say you're stuck, going in circles, or can't decide
+/agency review                          # a debrief of your low-agency moments in this session
 ```
 
 Not on Claude Code? Paste [`skills/agency/hooks/rules.md`](skills/agency/hooks/rules.md) into your `CLAUDE.md` or `AGENTS.md`.
@@ -224,7 +232,7 @@ skills/cv-interview/
   references/              CV rules with sources, question bank, output formats
 
 skills/agency/
-  SKILL.md                 decide → swaps → when stuck → push back → help the person → first version
+  SKILL.md                 five traps → in the moment → first version → /agency review → the agent's own agency
   hooks/rules.md           the always-on rules, loaded by hooks/hooks.json at session start
   evals/                   16 cases for claude plugin eval, and RESULTS.md
 ```

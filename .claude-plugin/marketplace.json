@@ -14,8 +14,8 @@
     {
       "name": "agency",
       "source": "./skills/agency",
-      "description": "Move the work forward instead of handing it back: always-on rules loaded at session start, plus /agency for when you or the agent are stuck. Ships with a with/without eval suite.",
-      "version": "0.1.0"
+      "description": "A high-agency guardrail: notices your low-agency moments, names the trap, teaches the way out, and keeps the agent from handing work back. /agency review for a debrief.",
+      "version": "0.2.0"
     }
   ]
 }

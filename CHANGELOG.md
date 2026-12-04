@@ -1,5 +1,14 @@
 # Changelog
 
+## agency 0.2.0 · 2026-12-04
+
+Refocused as a guardrail for the person, not only the agent.
+
+- Watches for George Mack's five low-agency traps (vague, overcomplicating, attachment, rumination, overwhelm). When one clearly shows up, it names the trap in one line, asks the way-out question and offers the first step. At most once per topic, no lectures.
+- `/agency review`: a short debrief of a session's low-agency moments and one thing to practice next.
+- The agent rules stay, but shorter and second.
+- The person side isn't covered by the evals yet.
+
 ## agency 0.1.0 · 2026-12-04
 
 First release, also installable on its own as the `agency` plugin.

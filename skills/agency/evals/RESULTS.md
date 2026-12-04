@@ -30,3 +30,7 @@ Next: rerun with a stronger judge, and run the same suite on a smaller agent mod
 
 - Added "Stuck looking for the best solution" to `SKILL.md` and a matching line to `hooks/rules.md`: pick one option with a confidence level, name the smallest first version, and start building it. Not measured yet.
 - Fixed the three over-strict graders listed above.
+
+## Changes in v0.2.0
+
+- Refocused on the person: five traps named in the moment, and `/agency review`. The evals above cover the agent side only; the person side needs new cases (multi-turn conversations where the user loops).
