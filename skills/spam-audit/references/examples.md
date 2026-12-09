@@ -4,7 +4,7 @@ Patterns from the first runs of this audit, on small sites written with AI help,
 
 ## Fail: a swapped-month set
 
-A travel site had a "what to pack for <place> in <month>" page for every place and month. Apart from one climate sentence, every page was the same list. Most pairs inside a place scored well over 0.5, the closest pairs (neighbouring summer months) near 0.8, and many pairs matched across places too. The cause was in the code: the list changed only by climate band, so every month in a hot place produced the same page.
+A site had a page for every place and month, built from one template. Apart from one sentence about the season, every page said the same thing. Most pairs inside a place scored well over 0.5, the closest pairs (neighbouring months) near 0.8, and many pairs matched across places too. The cause was in the code: the content changed only by season, so every month with the same season produced the same page.
 
 The set had been planned as the site's main content, built to scale by adding one data entry per place.
 
@@ -41,7 +41,7 @@ A homepage showed a 5-star quote from a named early user. There was no review ma
 
 - Translated locale pages with complete hreflang and real translations, with a few English strings left in the nav.
 - Calculators that run in the browser with no network calls, whose "free, no account" claims were true.
-- An original data table compiled from manufacturers' specs.
+- An original data table compiled from published specs.
 - Pages fetched as Googlebot that matched the browser fetch word for word.
 
 ## How the runs went wrong, so yours doesn't
