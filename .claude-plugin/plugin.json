@@ -1,7 +1,7 @@
 {
   "name": "lior-skills",
-  "version": "0.3.0",
-  "description": "Agent skills by Lior Pesoa: design-crit (a design critique of rendered web and iOS screens with an annotated crit page), ugc-video (UGC video ads with an AI avatar over real screen recordings), delegate (plan and review while cheaper subagents write the code) and migrate-to-fable-5-2 (move prompts and agent setups to Claude Fable 5.2, following Anthropic's prompting guide).",
+  "version": "0.5.0",
+  "description": "Agent skills by Lior Pesoa: design-crit (a design critique of rendered web and iOS screens with an annotated crit page), ugc-video (UGC video ads with an AI avatar over real screen recordings), delegate (plan and review while cheaper subagents write the code), migrate-to-fable-5-2 (move prompts and agent setups to Claude Fable 5.2, following Anthropic's prompting guide), cv-interview (interview someone about their career and write a CV that holds only what they told you), agency (move the work forward instead of handing it back) and spam-audit (check a site against Google's spam policies before an update, fix the templates that fail, and read what an update did).",
   "author": { "name": "Lior Pesoa", "url": "https://www.liorpesoa.com" },
   "homepage": "https://www.liorpesoa.com/library",
   "repository": "https://github.com/lior-pesoa/skills",

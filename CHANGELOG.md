@@ -1,5 +1,16 @@
 # Changelog
 
+## spam-audit 0.1.0 · 2026-12-09
+
+First release. Written from a first run on several small sites the day after Google's December 2026 spam update started; half came back clean.
+
+- Audit: fetch every page from the sitemap, group by template, score near-duplicates (Jaccard on 5-word phrases, site chrome stripped), then a fine / risk / fail verdict for each of 8 policies in each group, with evidence.
+- Reads 5 pages as a visitor would and checks tool claims against the code or a real run. Fetches 10 pages as Googlebot to compare.
+- `--fix`: one fix per template on a branch in your repo. Merge near-duplicates with 301s, noindex a swapped-name set while keeping it linked, make claims true, merge repeated FAQ entries, mark paid links. Risky templates are frozen, not deleted.
+- Never removes pages for low traffic, never invents local facts, never edits testimonials or reviews.
+- Impact mode: any Google update from the public status feed, Search Console against the 28 days before, Bing as the control, by page group, with early, first and final reads.
+- Scripts: `fetch_pages.py`, `near_dupes.py`, `update_impact.py`, standard library only. Tested on a live site (it found the same near-duplicate template the first run found) and on synthetic Search Console exports.
+
 ## agency 0.2.0 · 2026-12-04
 
 Refocused as a guardrail for the person, not only the agent.

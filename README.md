@@ -181,6 +181,41 @@ Not on Claude Code? Paste [`skills/agency/hooks/rules.md`](skills/agency/hooks/r
 - Claude Code for the hook. The rules and the skill work in any agent that reads `SKILL.md` or `AGENTS.md`.
 - To rerun the evals: Claude Code 2.1.326 or later, and `sqlite3`.
 
+## spam-audit
+
+An audit of your site against Google's spam policies, run before a spam update instead of after one. Google judges value and volume, not the tool: scaled content abuse is "creating large amounts of unoriginal content that provides little to no value to users, no matter how it's created" ([spam policies](https://developers.google.com/search/docs/essentials/spam-policies)). So pages written with AI help are fine, and a template that swaps a city name into the same text dozens of times is not. Recovery after a spam update takes "a period of months" ([spam updates](https://developers.google.com/search/docs/ranking/spam-updates)), which is why the audit is worth more before one.
+
+What you get:
+- **A verdict per policy and template group** (fine, risk or fail) with the evidence: scores, URL pairs, quotes. Scaled content, doorways, misleading functionality, keyword stuffing, hidden text and cloaking, redirects and paid links, scraping, and trust.
+- **The near-duplicate pairs**, scored inside each template group, so you see which template repeats itself and how much.
+- **Fixes made in the template, not page by page**, on a branch in your repo when you pass `--fix`: merge near-duplicates with 301s, noindex a swapped-name set while keeping it linked, make tool claims true, merge repeated FAQ entries, mark paid links `sponsored`.
+- **An update-impact read** for any Google update: Search Console against the 28 days before, Bing as the control, by page group.
+
+How it works:
+1. **Fetch.** Reads your sitemap, fetches every page at one request a second, saves the main text, and fetches 10 pages again as Googlebot to compare.
+2. **Group.** Sorts pages by template (guides, tools, city or country sets, glossary, locales) and scores every pair inside a group: Jaccard similarity on 5-word phrases, with the site's nav and footer stripped first.
+3. **Look.** Checks each policy for each group, then reads 5 pages the way a visitor would and asks what each one gives that the top results don't. It checks every tool's claims ("free", "no account", "nothing leaves your browser") against the code or a real run.
+4. **Decide.** One fix per template, riskiest first. Templates at risk get frozen (no new pages until the next audit) instead of deleted.
+5. **Report.** A Markdown report with the verdict table, the pairs, the fixes and what it couldn't check.
+
+It never removes a page because its traffic is low, never removes translations from a young site, never invents local facts to make a templated page look unique, and never edits a testimonial or review. It flags those for you.
+
+**Has it been tested?** It was written from a first run on several small sites made with AI help, the day after Google's December 2026 spam update started. It found a month-by-month page set that was mostly one text, single-item author pages that made up close to half a sitemap, and an app site claiming a platform it hadn't launched on. Half the sites came back clean. The patterns are in [`skills/spam-audit/references/examples.md`](skills/spam-audit/references/examples.md).
+
+### Use
+
+```
+/spam-audit https://example.com                         # audit and report, changes nothing
+/spam-audit https://example.com --repo ../site --fix    # report, then a branch with the fixes
+/spam-audit impact                                      # what the latest Google update did to the site
+```
+
+### Requirements
+
+- Python 3 (standard library only).
+- For impact mode: a Search Console export (or the Search Console API), and optionally a Bing Webmaster Tools export.
+- For `--fix`: the site's repo. It works on a branch and doesn't push.
+
 ## Install
 
 With the [skills CLI](https://github.com/vercel-labs/skills):
@@ -192,6 +227,7 @@ npx skills add lior-pesoa/skills --skill delegate
 npx skills add lior-pesoa/skills --skill migrate-to-fable-5-2
 npx skills add lior-pesoa/skills --skill cv-interview
 npx skills add lior-pesoa/skills --skill agency
+npx skills add lior-pesoa/skills --skill spam-audit
 ```
 
 As a Claude Code plugin:
@@ -202,7 +238,7 @@ As a Claude Code plugin:
 /plugin install agency@lior-pesoa       # agency on its own, with the always-on hook
 ```
 
-Or copy `skills/design-crit`, `skills/ugc-video`, `skills/delegate`, `skills/migrate-to-fable-5-2`, `skills/cv-interview` or `skills/agency` into `~/.claude/skills/`.
+Or copy `skills/design-crit`, `skills/ugc-video`, `skills/delegate`, `skills/migrate-to-fable-5-2`, `skills/cv-interview`, `skills/agency` or `skills/spam-audit` into `~/.claude/skills/`.
 
 ## What's inside
 
@@ -235,6 +271,11 @@ skills/agency/
   SKILL.md                 five traps → in the moment → first version → /agency review → the agent's own agency
   hooks/rules.md           the always-on rules, loaded by hooks/hooks.json at session start
   evals/                   16 cases for claude plugin eval, and RESULTS.md
+
+skills/spam-audit/
+  SKILL.md                 setup → fetch → group → look → decide → fix → report; impact mode
+  references/              the policies and where the lines fall, real cases, report format
+  scripts/                 fetch_pages.py, near_dupes.py, update_impact.py
 ```
 
 ## License
